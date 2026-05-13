@@ -1,0 +1,142 @@
+Programming Language Name: KAY-O	
+
+Description:
+KAY-O is a small, expressive programming language designed for clear numeric computation, variable management, and modern-style output. It supports standard data types such as integers, reals, characters, and text, and allows for intuitive declaration, assignment, and formatted printing using interpolation. KAY-O aims for C-like efficiency with simpler, more readable syntax, making it ideal for education, algorithm practice, and lightweight numeric scripting tasks.
+
+Key Features:
+1. Straightforward, Sentence-Like Syntax:
+   o Simple declaration statements with type after the name:
+     let x:int;
+     let ch:char;
+   o Concise assignment:
+     set x = 5;
+   o Types include: int, real, char, text
+Note: 
+Int - whole number.
+real - numbers with decimal.
+char - single character -use ‘’.
+text - string of characters - use “”.
+	
+
+2. Arrow Printing with Interpolation (Best Feature):
+   o Unlike languages like C, KAY-O uses arrow-based printing with inline expressions.
+   o Example: show -> "Value is {{x}}";
+   o Expressions inside {{ }} are evaluated and embedded into the string.
+Note:
+{{}}	 - replace the %d, %c, %f.
+	-can also evaluate expressions
+   o This makes formatted output easy and removes the need for string concatenation.
+
+3. Clean Arithmetic Expressions:
+   o Standard operators: +, -, *, /, %, ^
+   o Exponentiation is right-associative: 2^3^2 = 2^(3^2)
+   o Parentheses allowed for grouping: (2 + 3) * x^2
+   o Combine variables, numbers, characters, and strings (through interpolation) seamlessly.
+
+
+KAY-O CFG
+
+<program> ::= <statement_list>
+<statement_list> ::= <statement> <statement_list_tail>
+<statement_list_tail> ::= <statement> <statement_list_tail> | ε
+
+	STATEMENTS
+
+<statement> ::= <declaration_stmt>
+              | <assignment_stmt>
+              | <print_stmt>
+
+	DECLARATION
+
+<declaration_stmt> ::= "let" <identifier> ":" <datatype> <opt_init> ";"
+<datatype> ::= "int" | "real" | "char" | "text"
+<opt_init> ::= "=" <expression> | ε
+
+
+	ASSIGNMENT
+
+<assignment_stmt> ::= "set" <identifier> "=" <expression> ";"
+
+	PRINTING
+
+<print_stmt> ::= "show" "->" <string> ";"
+
+Note: <string> may contain interpolation segments of the form
+      "{{" <expression> "}}", handled at a later (lexical/semantic)
+      phase rather than by this CFG alone.
+
+	EXPRESSIONS (Arithmetic + Unary + Exponent)
+
+<expression> ::= <expression> "+" <term>
+               | <expression> "-" <term>
+               | <term>
+
+<term> ::= <term> "*" <factor>
+         | <term> "/" <factor>
+         | <factor>
+
+Note:  factor starts with <unary>
+<factor> ::= <unary>
+
+Note: unary +/- support
+<unary> ::= "-" <unary>
+          | "+" <unary>
+          | <base>
+
+<base> ::= <number>
+         | <identifier>
+         | <character>
+         | <string>
+         | "(" <expression> ")"
+
+
+
+
+
+
+	DATA TYPES AND LITERALS
+
+<number> ::= <int_number> | <float_number>
+<int_number> ::= <digit>+
+<float_number> ::= <digit>+ "." <digit>+
+<identifier> ::= <letter> { <letter> | <digit> | "_" }*
+<string> ::= '"' <string_content> '"'
+<character> ::= "'" <char_content> "'"
+<string_content> ::= { any printable character except ' " ' }
+<char_content> ::= any printable character except " ' "
+<digit> ::= "0" | "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9"
+<letter> ::= "A" | "B" | ... | "Z" | "a" | "b" | ... | "z"
+
+Sample KAY-O Program (Integers & Arithmetic)
+
+let x:int;
+let y:int;
+let z:int;
+let n:int = 10;
+let s:int;
+
+set x = 2;
+set y = 3;
+set z = 4;
+
+
+/* s = n * (n + 1) / 2: sum 1..n using a formula */
+set s = n * (n + 1) / 2;
+	
+show -> "Result: {{2 * x^y + z * 3 - 10 / 2 + 7 % 3}}";
+show -> "Sum from 1 to {{n}} is {{s}}";
+
+
+Sample KAY-O Program Using Characters
+Note: individual declaration and assignment
+let letter1:char;
+let letter2:char;
+
+set letter1 = 'A';
+set letter2 = 'B';
+
+show -> "First letter: {{letter1}}, Second letter: {{letter2}}.";
+
+Note: declaration and assignment
+let letter1:char = ‘A’;
+let letter2:char = ‘B’;

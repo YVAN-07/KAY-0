@@ -1,0 +1,920 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Unused terminals:
+
+    COMMA
+    LBRACE
+    RBRACE
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> statement_list
+Rule 2     statement_list -> statement
+Rule 3     statement_list -> statement_list statement
+Rule 4     statement -> LET IDENTIFIER COLON datatype SEMICOLON
+Rule 5     statement -> LET IDENTIFIER COLON datatype ASSIGN expression SEMICOLON
+Rule 6     statement -> SET IDENTIFIER ASSIGN expression SEMICOLON
+Rule 7     statement -> SHOW ARROW STRING SEMICOLON
+Rule 8     datatype -> INT_TYPE
+Rule 9     datatype -> REAL_TYPE
+Rule 10    datatype -> CHAR_TYPE
+Rule 11    datatype -> TEXT_TYPE
+Rule 12    expression -> expression PLUS term
+Rule 13    expression -> expression MINUS term
+Rule 14    expression -> term
+Rule 15    term -> term TIMES factor
+Rule 16    term -> term DIVIDE factor
+Rule 17    term -> term MODULO factor
+Rule 18    term -> factor
+Rule 19    factor -> unary POWER factor
+Rule 20    factor -> unary
+Rule 21    unary -> MINUS unary
+Rule 22    unary -> PLUS unary
+Rule 23    unary -> base
+Rule 24    base -> INT_NUMBER
+Rule 25    base -> FLOAT_NUMBER
+Rule 26    base -> IDENTIFIER
+Rule 27    base -> CHARACTER
+Rule 28    base -> STRING
+Rule 29    base -> LPAREN expression RPAREN
+
+Terminals, with rules where they appear
+
+ARROW                : 7
+ASSIGN               : 5 6
+CHARACTER            : 27
+CHAR_TYPE            : 10
+COLON                : 4 5
+COMMA                : 
+DIVIDE               : 16
+FLOAT_NUMBER         : 25
+IDENTIFIER           : 4 5 6 26
+INT_NUMBER           : 24
+INT_TYPE             : 8
+LBRACE               : 
+LET                  : 4 5
+LPAREN               : 29
+MINUS                : 13 21
+MODULO               : 17
+PLUS                 : 12 22
+POWER                : 19
+RBRACE               : 
+REAL_TYPE            : 9
+RPAREN               : 29
+SEMICOLON            : 4 5 6 7
+SET                  : 6
+SHOW                 : 7
+STRING               : 7 28
+TEXT_TYPE            : 11
+TIMES                : 15
+error                : 
+
+Nonterminals, with rules where they appear
+
+base                 : 23
+datatype             : 4 5
+expression           : 5 6 12 13 29
+factor               : 15 16 17 18 19
+program              : 0
+statement            : 2 3
+statement_list       : 1 3
+term                 : 12 13 14 15 16 17
+unary                : 19 20 21 22
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . statement_list
+    (2) statement_list -> . statement
+    (3) statement_list -> . statement_list statement
+    (4) statement -> . LET IDENTIFIER COLON datatype SEMICOLON
+    (5) statement -> . LET IDENTIFIER COLON datatype ASSIGN expression SEMICOLON
+    (6) statement -> . SET IDENTIFIER ASSIGN expression SEMICOLON
+    (7) statement -> . SHOW ARROW STRING SEMICOLON
+
+    LET             shift and go to state 4
+    SET             shift and go to state 5
+    SHOW            shift and go to state 6
+
+    program                        shift and go to state 1
+    statement_list                 shift and go to state 2
+    statement                      shift and go to state 3
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> statement_list .
+    (3) statement_list -> statement_list . statement
+    (4) statement -> . LET IDENTIFIER COLON datatype SEMICOLON
+    (5) statement -> . LET IDENTIFIER COLON datatype ASSIGN expression SEMICOLON
+    (6) statement -> . SET IDENTIFIER ASSIGN expression SEMICOLON
+    (7) statement -> . SHOW ARROW STRING SEMICOLON
+
+    $end            reduce using rule 1 (program -> statement_list .)
+    LET             shift and go to state 4
+    SET             shift and go to state 5
+    SHOW            shift and go to state 6
+
+    statement                      shift and go to state 7
+
+state 3
+
+    (2) statement_list -> statement .
+
+    LET             reduce using rule 2 (statement_list -> statement .)
+    SET             reduce using rule 2 (statement_list -> statement .)
+    SHOW            reduce using rule 2 (statement_list -> statement .)
+    $end            reduce using rule 2 (statement_list -> statement .)
+
+
+state 4
+
+    (4) statement -> LET . IDENTIFIER COLON datatype SEMICOLON
+    (5) statement -> LET . IDENTIFIER COLON datatype ASSIGN expression SEMICOLON
+
+    IDENTIFIER      shift and go to state 8
+
+
+state 5
+
+    (6) statement -> SET . IDENTIFIER ASSIGN expression SEMICOLON
+
+    IDENTIFIER      shift and go to state 9
+
+
+state 6
+
+    (7) statement -> SHOW . ARROW STRING SEMICOLON
+
+    ARROW           shift and go to state 10
+
+
+state 7
+
+    (3) statement_list -> statement_list statement .
+
+    LET             reduce using rule 3 (statement_list -> statement_list statement .)
+    SET             reduce using rule 3 (statement_list -> statement_list statement .)
+    SHOW            reduce using rule 3 (statement_list -> statement_list statement .)
+    $end            reduce using rule 3 (statement_list -> statement_list statement .)
+
+
+state 8
+
+    (4) statement -> LET IDENTIFIER . COLON datatype SEMICOLON
+    (5) statement -> LET IDENTIFIER . COLON datatype ASSIGN expression SEMICOLON
+
+    COLON           shift and go to state 11
+
+
+state 9
+
+    (6) statement -> SET IDENTIFIER . ASSIGN expression SEMICOLON
+
+    ASSIGN          shift and go to state 12
+
+
+state 10
+
+    (7) statement -> SHOW ARROW . STRING SEMICOLON
+
+    STRING          shift and go to state 13
+
+
+state 11
+
+    (4) statement -> LET IDENTIFIER COLON . datatype SEMICOLON
+    (5) statement -> LET IDENTIFIER COLON . datatype ASSIGN expression SEMICOLON
+    (8) datatype -> . INT_TYPE
+    (9) datatype -> . REAL_TYPE
+    (10) datatype -> . CHAR_TYPE
+    (11) datatype -> . TEXT_TYPE
+
+    INT_TYPE        shift and go to state 15
+    REAL_TYPE       shift and go to state 16
+    CHAR_TYPE       shift and go to state 17
+    TEXT_TYPE       shift and go to state 18
+
+    datatype                       shift and go to state 14
+
+state 12
+
+    (6) statement -> SET IDENTIFIER ASSIGN . expression SEMICOLON
+    (12) expression -> . expression PLUS term
+    (13) expression -> . expression MINUS term
+    (14) expression -> . term
+    (15) term -> . term TIMES factor
+    (16) term -> . term DIVIDE factor
+    (17) term -> . term MODULO factor
+    (18) term -> . factor
+    (19) factor -> . unary POWER factor
+    (20) factor -> . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    expression                     shift and go to state 20
+    term                           shift and go to state 22
+    factor                         shift and go to state 24
+    unary                          shift and go to state 25
+    base                           shift and go to state 26
+
+state 13
+
+    (7) statement -> SHOW ARROW STRING . SEMICOLON
+
+    SEMICOLON       shift and go to state 32
+
+
+state 14
+
+    (4) statement -> LET IDENTIFIER COLON datatype . SEMICOLON
+    (5) statement -> LET IDENTIFIER COLON datatype . ASSIGN expression SEMICOLON
+
+    SEMICOLON       shift and go to state 33
+    ASSIGN          shift and go to state 34
+
+
+state 15
+
+    (8) datatype -> INT_TYPE .
+
+    SEMICOLON       reduce using rule 8 (datatype -> INT_TYPE .)
+    ASSIGN          reduce using rule 8 (datatype -> INT_TYPE .)
+
+
+state 16
+
+    (9) datatype -> REAL_TYPE .
+
+    SEMICOLON       reduce using rule 9 (datatype -> REAL_TYPE .)
+    ASSIGN          reduce using rule 9 (datatype -> REAL_TYPE .)
+
+
+state 17
+
+    (10) datatype -> CHAR_TYPE .
+
+    SEMICOLON       reduce using rule 10 (datatype -> CHAR_TYPE .)
+    ASSIGN          reduce using rule 10 (datatype -> CHAR_TYPE .)
+
+
+state 18
+
+    (11) datatype -> TEXT_TYPE .
+
+    SEMICOLON       reduce using rule 11 (datatype -> TEXT_TYPE .)
+    ASSIGN          reduce using rule 11 (datatype -> TEXT_TYPE .)
+
+
+state 19
+
+    (26) base -> IDENTIFIER .
+
+    POWER           reduce using rule 26 (base -> IDENTIFIER .)
+    TIMES           reduce using rule 26 (base -> IDENTIFIER .)
+    DIVIDE          reduce using rule 26 (base -> IDENTIFIER .)
+    MODULO          reduce using rule 26 (base -> IDENTIFIER .)
+    SEMICOLON       reduce using rule 26 (base -> IDENTIFIER .)
+    PLUS            reduce using rule 26 (base -> IDENTIFIER .)
+    MINUS           reduce using rule 26 (base -> IDENTIFIER .)
+    RPAREN          reduce using rule 26 (base -> IDENTIFIER .)
+
+
+state 20
+
+    (6) statement -> SET IDENTIFIER ASSIGN expression . SEMICOLON
+    (12) expression -> expression . PLUS term
+    (13) expression -> expression . MINUS term
+
+    SEMICOLON       shift and go to state 35
+    PLUS            shift and go to state 36
+    MINUS           shift and go to state 37
+
+
+state 21
+
+    (22) unary -> PLUS . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    unary                          shift and go to state 38
+    base                           shift and go to state 26
+
+state 22
+
+    (14) expression -> term .
+    (15) term -> term . TIMES factor
+    (16) term -> term . DIVIDE factor
+    (17) term -> term . MODULO factor
+
+    SEMICOLON       reduce using rule 14 (expression -> term .)
+    PLUS            reduce using rule 14 (expression -> term .)
+    MINUS           reduce using rule 14 (expression -> term .)
+    RPAREN          reduce using rule 14 (expression -> term .)
+    TIMES           shift and go to state 39
+    DIVIDE          shift and go to state 40
+    MODULO          shift and go to state 41
+
+
+state 23
+
+    (21) unary -> MINUS . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    unary                          shift and go to state 42
+    base                           shift and go to state 26
+
+state 24
+
+    (18) term -> factor .
+
+    TIMES           reduce using rule 18 (term -> factor .)
+    DIVIDE          reduce using rule 18 (term -> factor .)
+    MODULO          reduce using rule 18 (term -> factor .)
+    SEMICOLON       reduce using rule 18 (term -> factor .)
+    PLUS            reduce using rule 18 (term -> factor .)
+    MINUS           reduce using rule 18 (term -> factor .)
+    RPAREN          reduce using rule 18 (term -> factor .)
+
+
+state 25
+
+    (19) factor -> unary . POWER factor
+    (20) factor -> unary .
+
+    POWER           shift and go to state 43
+    TIMES           reduce using rule 20 (factor -> unary .)
+    DIVIDE          reduce using rule 20 (factor -> unary .)
+    MODULO          reduce using rule 20 (factor -> unary .)
+    SEMICOLON       reduce using rule 20 (factor -> unary .)
+    PLUS            reduce using rule 20 (factor -> unary .)
+    MINUS           reduce using rule 20 (factor -> unary .)
+    RPAREN          reduce using rule 20 (factor -> unary .)
+
+
+state 26
+
+    (23) unary -> base .
+
+    POWER           reduce using rule 23 (unary -> base .)
+    TIMES           reduce using rule 23 (unary -> base .)
+    DIVIDE          reduce using rule 23 (unary -> base .)
+    MODULO          reduce using rule 23 (unary -> base .)
+    SEMICOLON       reduce using rule 23 (unary -> base .)
+    PLUS            reduce using rule 23 (unary -> base .)
+    MINUS           reduce using rule 23 (unary -> base .)
+    RPAREN          reduce using rule 23 (unary -> base .)
+
+
+state 27
+
+    (24) base -> INT_NUMBER .
+
+    POWER           reduce using rule 24 (base -> INT_NUMBER .)
+    TIMES           reduce using rule 24 (base -> INT_NUMBER .)
+    DIVIDE          reduce using rule 24 (base -> INT_NUMBER .)
+    MODULO          reduce using rule 24 (base -> INT_NUMBER .)
+    SEMICOLON       reduce using rule 24 (base -> INT_NUMBER .)
+    PLUS            reduce using rule 24 (base -> INT_NUMBER .)
+    MINUS           reduce using rule 24 (base -> INT_NUMBER .)
+    RPAREN          reduce using rule 24 (base -> INT_NUMBER .)
+
+
+state 28
+
+    (25) base -> FLOAT_NUMBER .
+
+    POWER           reduce using rule 25 (base -> FLOAT_NUMBER .)
+    TIMES           reduce using rule 25 (base -> FLOAT_NUMBER .)
+    DIVIDE          reduce using rule 25 (base -> FLOAT_NUMBER .)
+    MODULO          reduce using rule 25 (base -> FLOAT_NUMBER .)
+    SEMICOLON       reduce using rule 25 (base -> FLOAT_NUMBER .)
+    PLUS            reduce using rule 25 (base -> FLOAT_NUMBER .)
+    MINUS           reduce using rule 25 (base -> FLOAT_NUMBER .)
+    RPAREN          reduce using rule 25 (base -> FLOAT_NUMBER .)
+
+
+state 29
+
+    (27) base -> CHARACTER .
+
+    POWER           reduce using rule 27 (base -> CHARACTER .)
+    TIMES           reduce using rule 27 (base -> CHARACTER .)
+    DIVIDE          reduce using rule 27 (base -> CHARACTER .)
+    MODULO          reduce using rule 27 (base -> CHARACTER .)
+    SEMICOLON       reduce using rule 27 (base -> CHARACTER .)
+    PLUS            reduce using rule 27 (base -> CHARACTER .)
+    MINUS           reduce using rule 27 (base -> CHARACTER .)
+    RPAREN          reduce using rule 27 (base -> CHARACTER .)
+
+
+state 30
+
+    (28) base -> STRING .
+
+    POWER           reduce using rule 28 (base -> STRING .)
+    TIMES           reduce using rule 28 (base -> STRING .)
+    DIVIDE          reduce using rule 28 (base -> STRING .)
+    MODULO          reduce using rule 28 (base -> STRING .)
+    SEMICOLON       reduce using rule 28 (base -> STRING .)
+    PLUS            reduce using rule 28 (base -> STRING .)
+    MINUS           reduce using rule 28 (base -> STRING .)
+    RPAREN          reduce using rule 28 (base -> STRING .)
+
+
+state 31
+
+    (29) base -> LPAREN . expression RPAREN
+    (12) expression -> . expression PLUS term
+    (13) expression -> . expression MINUS term
+    (14) expression -> . term
+    (15) term -> . term TIMES factor
+    (16) term -> . term DIVIDE factor
+    (17) term -> . term MODULO factor
+    (18) term -> . factor
+    (19) factor -> . unary POWER factor
+    (20) factor -> . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    expression                     shift and go to state 44
+    term                           shift and go to state 22
+    factor                         shift and go to state 24
+    unary                          shift and go to state 25
+    base                           shift and go to state 26
+
+state 32
+
+    (7) statement -> SHOW ARROW STRING SEMICOLON .
+
+    LET             reduce using rule 7 (statement -> SHOW ARROW STRING SEMICOLON .)
+    SET             reduce using rule 7 (statement -> SHOW ARROW STRING SEMICOLON .)
+    SHOW            reduce using rule 7 (statement -> SHOW ARROW STRING SEMICOLON .)
+    $end            reduce using rule 7 (statement -> SHOW ARROW STRING SEMICOLON .)
+
+
+state 33
+
+    (4) statement -> LET IDENTIFIER COLON datatype SEMICOLON .
+
+    LET             reduce using rule 4 (statement -> LET IDENTIFIER COLON datatype SEMICOLON .)
+    SET             reduce using rule 4 (statement -> LET IDENTIFIER COLON datatype SEMICOLON .)
+    SHOW            reduce using rule 4 (statement -> LET IDENTIFIER COLON datatype SEMICOLON .)
+    $end            reduce using rule 4 (statement -> LET IDENTIFIER COLON datatype SEMICOLON .)
+
+
+state 34
+
+    (5) statement -> LET IDENTIFIER COLON datatype ASSIGN . expression SEMICOLON
+    (12) expression -> . expression PLUS term
+    (13) expression -> . expression MINUS term
+    (14) expression -> . term
+    (15) term -> . term TIMES factor
+    (16) term -> . term DIVIDE factor
+    (17) term -> . term MODULO factor
+    (18) term -> . factor
+    (19) factor -> . unary POWER factor
+    (20) factor -> . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    expression                     shift and go to state 45
+    term                           shift and go to state 22
+    factor                         shift and go to state 24
+    unary                          shift and go to state 25
+    base                           shift and go to state 26
+
+state 35
+
+    (6) statement -> SET IDENTIFIER ASSIGN expression SEMICOLON .
+
+    LET             reduce using rule 6 (statement -> SET IDENTIFIER ASSIGN expression SEMICOLON .)
+    SET             reduce using rule 6 (statement -> SET IDENTIFIER ASSIGN expression SEMICOLON .)
+    SHOW            reduce using rule 6 (statement -> SET IDENTIFIER ASSIGN expression SEMICOLON .)
+    $end            reduce using rule 6 (statement -> SET IDENTIFIER ASSIGN expression SEMICOLON .)
+
+
+state 36
+
+    (12) expression -> expression PLUS . term
+    (15) term -> . term TIMES factor
+    (16) term -> . term DIVIDE factor
+    (17) term -> . term MODULO factor
+    (18) term -> . factor
+    (19) factor -> . unary POWER factor
+    (20) factor -> . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    term                           shift and go to state 46
+    factor                         shift and go to state 24
+    unary                          shift and go to state 25
+    base                           shift and go to state 26
+
+state 37
+
+    (13) expression -> expression MINUS . term
+    (15) term -> . term TIMES factor
+    (16) term -> . term DIVIDE factor
+    (17) term -> . term MODULO factor
+    (18) term -> . factor
+    (19) factor -> . unary POWER factor
+    (20) factor -> . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    term                           shift and go to state 47
+    factor                         shift and go to state 24
+    unary                          shift and go to state 25
+    base                           shift and go to state 26
+
+state 38
+
+    (22) unary -> PLUS unary .
+
+    POWER           reduce using rule 22 (unary -> PLUS unary .)
+    TIMES           reduce using rule 22 (unary -> PLUS unary .)
+    DIVIDE          reduce using rule 22 (unary -> PLUS unary .)
+    MODULO          reduce using rule 22 (unary -> PLUS unary .)
+    SEMICOLON       reduce using rule 22 (unary -> PLUS unary .)
+    PLUS            reduce using rule 22 (unary -> PLUS unary .)
+    MINUS           reduce using rule 22 (unary -> PLUS unary .)
+    RPAREN          reduce using rule 22 (unary -> PLUS unary .)
+
+
+state 39
+
+    (15) term -> term TIMES . factor
+    (19) factor -> . unary POWER factor
+    (20) factor -> . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    factor                         shift and go to state 48
+    unary                          shift and go to state 25
+    base                           shift and go to state 26
+
+state 40
+
+    (16) term -> term DIVIDE . factor
+    (19) factor -> . unary POWER factor
+    (20) factor -> . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    factor                         shift and go to state 49
+    unary                          shift and go to state 25
+    base                           shift and go to state 26
+
+state 41
+
+    (17) term -> term MODULO . factor
+    (19) factor -> . unary POWER factor
+    (20) factor -> . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    factor                         shift and go to state 50
+    unary                          shift and go to state 25
+    base                           shift and go to state 26
+
+state 42
+
+    (21) unary -> MINUS unary .
+
+    POWER           reduce using rule 21 (unary -> MINUS unary .)
+    TIMES           reduce using rule 21 (unary -> MINUS unary .)
+    DIVIDE          reduce using rule 21 (unary -> MINUS unary .)
+    MODULO          reduce using rule 21 (unary -> MINUS unary .)
+    SEMICOLON       reduce using rule 21 (unary -> MINUS unary .)
+    PLUS            reduce using rule 21 (unary -> MINUS unary .)
+    MINUS           reduce using rule 21 (unary -> MINUS unary .)
+    RPAREN          reduce using rule 21 (unary -> MINUS unary .)
+
+
+state 43
+
+    (19) factor -> unary POWER . factor
+    (19) factor -> . unary POWER factor
+    (20) factor -> . unary
+    (21) unary -> . MINUS unary
+    (22) unary -> . PLUS unary
+    (23) unary -> . base
+    (24) base -> . INT_NUMBER
+    (25) base -> . FLOAT_NUMBER
+    (26) base -> . IDENTIFIER
+    (27) base -> . CHARACTER
+    (28) base -> . STRING
+    (29) base -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 23
+    PLUS            shift and go to state 21
+    INT_NUMBER      shift and go to state 27
+    FLOAT_NUMBER    shift and go to state 28
+    IDENTIFIER      shift and go to state 19
+    CHARACTER       shift and go to state 29
+    STRING          shift and go to state 30
+    LPAREN          shift and go to state 31
+
+    unary                          shift and go to state 25
+    factor                         shift and go to state 51
+    base                           shift and go to state 26
+
+state 44
+
+    (29) base -> LPAREN expression . RPAREN
+    (12) expression -> expression . PLUS term
+    (13) expression -> expression . MINUS term
+
+    RPAREN          shift and go to state 52
+    PLUS            shift and go to state 36
+    MINUS           shift and go to state 37
+
+
+state 45
+
+    (5) statement -> LET IDENTIFIER COLON datatype ASSIGN expression . SEMICOLON
+    (12) expression -> expression . PLUS term
+    (13) expression -> expression . MINUS term
+
+    SEMICOLON       shift and go to state 53
+    PLUS            shift and go to state 36
+    MINUS           shift and go to state 37
+
+
+state 46
+
+    (12) expression -> expression PLUS term .
+    (15) term -> term . TIMES factor
+    (16) term -> term . DIVIDE factor
+    (17) term -> term . MODULO factor
+
+    SEMICOLON       reduce using rule 12 (expression -> expression PLUS term .)
+    PLUS            reduce using rule 12 (expression -> expression PLUS term .)
+    MINUS           reduce using rule 12 (expression -> expression PLUS term .)
+    RPAREN          reduce using rule 12 (expression -> expression PLUS term .)
+    TIMES           shift and go to state 39
+    DIVIDE          shift and go to state 40
+    MODULO          shift and go to state 41
+
+
+state 47
+
+    (13) expression -> expression MINUS term .
+    (15) term -> term . TIMES factor
+    (16) term -> term . DIVIDE factor
+    (17) term -> term . MODULO factor
+
+    SEMICOLON       reduce using rule 13 (expression -> expression MINUS term .)
+    PLUS            reduce using rule 13 (expression -> expression MINUS term .)
+    MINUS           reduce using rule 13 (expression -> expression MINUS term .)
+    RPAREN          reduce using rule 13 (expression -> expression MINUS term .)
+    TIMES           shift and go to state 39
+    DIVIDE          shift and go to state 40
+    MODULO          shift and go to state 41
+
+
+state 48
+
+    (15) term -> term TIMES factor .
+
+    TIMES           reduce using rule 15 (term -> term TIMES factor .)
+    DIVIDE          reduce using rule 15 (term -> term TIMES factor .)
+    MODULO          reduce using rule 15 (term -> term TIMES factor .)
+    SEMICOLON       reduce using rule 15 (term -> term TIMES factor .)
+    PLUS            reduce using rule 15 (term -> term TIMES factor .)
+    MINUS           reduce using rule 15 (term -> term TIMES factor .)
+    RPAREN          reduce using rule 15 (term -> term TIMES factor .)
+
+
+state 49
+
+    (16) term -> term DIVIDE factor .
+
+    TIMES           reduce using rule 16 (term -> term DIVIDE factor .)
+    DIVIDE          reduce using rule 16 (term -> term DIVIDE factor .)
+    MODULO          reduce using rule 16 (term -> term DIVIDE factor .)
+    SEMICOLON       reduce using rule 16 (term -> term DIVIDE factor .)
+    PLUS            reduce using rule 16 (term -> term DIVIDE factor .)
+    MINUS           reduce using rule 16 (term -> term DIVIDE factor .)
+    RPAREN          reduce using rule 16 (term -> term DIVIDE factor .)
+
+
+state 50
+
+    (17) term -> term MODULO factor .
+
+    TIMES           reduce using rule 17 (term -> term MODULO factor .)
+    DIVIDE          reduce using rule 17 (term -> term MODULO factor .)
+    MODULO          reduce using rule 17 (term -> term MODULO factor .)
+    SEMICOLON       reduce using rule 17 (term -> term MODULO factor .)
+    PLUS            reduce using rule 17 (term -> term MODULO factor .)
+    MINUS           reduce using rule 17 (term -> term MODULO factor .)
+    RPAREN          reduce using rule 17 (term -> term MODULO factor .)
+
+
+state 51
+
+    (19) factor -> unary POWER factor .
+
+    TIMES           reduce using rule 19 (factor -> unary POWER factor .)
+    DIVIDE          reduce using rule 19 (factor -> unary POWER factor .)
+    MODULO          reduce using rule 19 (factor -> unary POWER factor .)
+    SEMICOLON       reduce using rule 19 (factor -> unary POWER factor .)
+    PLUS            reduce using rule 19 (factor -> unary POWER factor .)
+    MINUS           reduce using rule 19 (factor -> unary POWER factor .)
+    RPAREN          reduce using rule 19 (factor -> unary POWER factor .)
+
+
+state 52
+
+    (29) base -> LPAREN expression RPAREN .
+
+    POWER           reduce using rule 29 (base -> LPAREN expression RPAREN .)
+    TIMES           reduce using rule 29 (base -> LPAREN expression RPAREN .)
+    DIVIDE          reduce using rule 29 (base -> LPAREN expression RPAREN .)
+    MODULO          reduce using rule 29 (base -> LPAREN expression RPAREN .)
+    SEMICOLON       reduce using rule 29 (base -> LPAREN expression RPAREN .)
+    PLUS            reduce using rule 29 (base -> LPAREN expression RPAREN .)
+    MINUS           reduce using rule 29 (base -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 29 (base -> LPAREN expression RPAREN .)
+
+
+state 53
+
+    (5) statement -> LET IDENTIFIER COLON datatype ASSIGN expression SEMICOLON .
+
+    LET             reduce using rule 5 (statement -> LET IDENTIFIER COLON datatype ASSIGN expression SEMICOLON .)
+    SET             reduce using rule 5 (statement -> LET IDENTIFIER COLON datatype ASSIGN expression SEMICOLON .)
+    SHOW            reduce using rule 5 (statement -> LET IDENTIFIER COLON datatype ASSIGN expression SEMICOLON .)
+    $end            reduce using rule 5 (statement -> LET IDENTIFIER COLON datatype ASSIGN expression SEMICOLON .)
+
